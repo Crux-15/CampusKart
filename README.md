@@ -31,17 +31,7 @@ Selling a used textbook in a public group means dealing with strangers. CampusKa
 
 I built it for the **Web Technologies** course at **American International University-Bangladesh (AIUB)**, in plain PHP with no framework.
 
-```mermaid
-flowchart LR
-    A["Student signs up"] --> B{"Admin checks<br>the student"}
-    B -- Approved --> C["Student posts an item<br>with a photo"]
-    C --> D{"Admin checks<br>the item"}
-    D -- Approved --> E["Item goes live"]
-    E -- "Seller edits it" --> D
-    E --> F["Buyer shows interest<br>or sends a message"]
-    F ~~~ G["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
-    style G fill:none,stroke:none
-```
+<img src="docs/screenshots/how-it-works.png" width="100%" alt="How it works: a student signs up and the admin checks the student. Once approved, the student posts an item with a photo and the admin checks the item. Once approved, the item goes live, and a buyer shows interest or sends a message. An edited item goes back to the admin.">
 
 ## A look inside
 
