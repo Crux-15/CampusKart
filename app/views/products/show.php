@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $data['product']->title; ?> - CampusKart</title>
+    <title><?php echo e($data['product']->title); ?> - CampusKart</title>
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/homepageStyles.css">
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/productDetails.css">
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 <body>
 
@@ -18,17 +19,17 @@
             <div class="user-actions">
                 <div class="profile-dropdown">
                     <?php if(!empty($data['user']->profile_image)): ?>
-                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo $data['user']->profile_image; ?>" 
+                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo e($data['user']->profile_image); ?>" 
                              style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid white; cursor: pointer;">
                     <?php else: ?>
                         <div class="avatar-circle">
-                            <?php echo substr($data['user']->fullname, 0, 1); ?>
+                            <?php echo e(substr($data['user']->fullname, 0, 1)); ?>
                         </div>
                     <?php endif; ?>
                     
                     <div class="dropdown-menu">
                         <div class="user-info">
-                            <strong><?php echo $data['user']->fullname; ?></strong>
+                            <strong><?php echo e($data['user']->fullname); ?></strong>
                             <small>Student</small>
                         </div>
                         <hr>
@@ -55,16 +56,16 @@
         <div class="breadcrumb">
             <a href="<?php echo URLROOT; ?>/pages/index">Home</a>
             <span>></span>
-            <a href="#"><?php echo $data['product']->category; ?></a>
+            <a href="#"><?php echo e($data['product']->category); ?></a>
             <span>></span>
-            <?php echo $data['product']->title; ?>
+            <?php echo e($data['product']->title); ?>
         </div>
 
         <div class="details-grid">
             
             <div class="product-image-box">
                 <?php if($data['product']->image != 'no_image.png'): ?>
-                    <img src="<?php echo URLROOT; ?>/img/<?php echo $data['product']->image; ?>" alt="Product Image">
+                    <img src="<?php echo URLROOT; ?>/img/<?php echo e($data['product']->image); ?>" alt="Product Image">
                 <?php else: ?>
                     <img src="<?php echo URLROOT; ?>/img/no_image.png" style="opacity: 0.5;" alt="No Image">
                 <?php endif; ?>
@@ -73,41 +74,42 @@
             <div class="product-info-box">
                 
                 <div>
-                    <h1 class="product-title"><?php echo $data['product']->title; ?></h1>
+                    <h1 class="product-title"><?php echo e($data['product']->title); ?></h1>
                     <div class="product-meta" style="margin-top: 10px;">
-                        <span class="category-tag"><?php echo $data['product']->category; ?></span>
-                        <span class="condition-tag">Used (Good)</span> 
+                        <span class="category-tag"><?php echo e($data['product']->category); ?></span>
+                        <?php $conditions = ['New' => 'Brand New', 'Used' => 'Used (Like New)', 'Old' => 'Used (Fair)']; ?>
+                        <span class="condition-tag"><?php echo e($conditions[$data['product']->condition_type] ?? $data['product']->condition_type); ?></span> 
                     </div>
                 </div>
 
                 <div class="product-price">
-                    <?php echo $data['product']->price; ?> Tk
+                    <?php echo price($data["product"]->price); ?> Tk
                 </div>
 
                 <div class="product-desc">
                     <strong>Description:</strong><br>
-                    <?php echo nl2br($data['product']->description); ?>
+                    <?php echo nl2br(e($data['product']->description)); ?>
                 </div>
 
                 <div class="seller-card">
                     <div class="seller-header">
                         <?php if(!empty($data['product']->seller_image)): ?>
-                            <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo $data['product']->seller_image; ?>" class="seller-avatar">
+                            <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo e($data['product']->seller_image); ?>" class="seller-avatar">
                         <?php else: ?>
                             <div class="avatar-circle" style="width: 50px; height: 50px; font-size: 20px;">
-                                <?php echo substr($data['product']->fullname, 0, 1); ?>
+                                <?php echo e(substr($data['product']->fullname, 0, 1)); ?>
                             </div>
                         <?php endif; ?>
 
                         <div class="seller-details">
-                            <h4><?php echo $data['product']->fullname; ?></h4>
-                            <p><?php echo $data['product']->department; ?> | Batch <?php echo $data['product']->batch; ?></p>
+                            <h4><?php echo e($data['product']->fullname); ?></h4>
+                            <p><?php echo e($data['product']->department); ?> | Batch <?php echo e($data['product']->batch); ?></p>
                         </div>
                     </div>
 
                     <div class="action-buttons">
                         <?php if($_SESSION['user_id'] != $data['product']->seller_id): ?>
-                            <form action="<?php echo URLROOT; ?>/products/toggleInterest/<?php echo $data['product']->id; ?>" method="POST">
+                            <form action="<?php echo URLROOT; ?>/products/toggleInterest/<?php echo e($data['product']->id); ?>" method="POST">
                                 <?php if($data['isInterested']): ?>
                                     <button type="submit" class="btn-interest active" style="width:100%">
                                         <span>&#10006;</span> Remove Request
@@ -126,7 +128,7 @@
                                 <span>&#9993;</span> Send Message
                             </button>
                         <?php else: ?>
-                            <a href="<?php echo URLROOT; ?>/products/edit/<?php echo $data['product']->id; ?>" class="btn-message" style="text-align:center;">
+                            <a href="<?php echo URLROOT; ?>/products/edit/<?php echo e($data['product']->id); ?>" class="btn-message" style="text-align:center;">
                                 &#9998; Edit My Listing
                             </a>
                             <div class="interested-section">
@@ -138,11 +140,11 @@
                                         <div class="buyer-item">
                                             <div class="buyer-info">
                                                 <div class="avatar-circle" style="width: 30px; height: 30px; font-size: 14px;">
-                                                    <?php echo substr($buyer->fullname, 0, 1); ?>
+                                                    <?php echo e(substr($buyer->fullname, 0, 1)); ?>
                                                 </div>
-                                                <span><?php echo $buyer->fullname; ?></span>
+                                                <span><?php echo e($buyer->fullname); ?></span>
                                             </div>
-                                            <div class="buyer-phone">&#128222; <?php echo $buyer->mobile; ?></div>
+                                            <div class="buyer-phone">&#128222; <?php echo e($buyer->mobile); ?></div>
                                         </div>
                                     <?php endforeach; ?>
                                 <?php endif; ?>
@@ -157,16 +159,16 @@
         <div class="modal-content">
             <span class="close-modal">&times;</span>
             <h2 style="margin-top:0; font-family:'Times New Roman', serif;">Contact Seller</h2>
-            <p style="font-size:14px; color:#666;">Write a message to <strong><?php echo $data['product']->fullname; ?></strong> about this item.</p>
+            <p style="font-size:14px; color:#666;">Write a message to <strong><?php echo e($data['product']->fullname); ?></strong> about this item.</p>
             
-            <form action="<?php echo URLROOT; ?>/products/message/<?php echo $data['product']->id; ?>" method="POST">
+            <form action="<?php echo URLROOT; ?>/products/message/<?php echo e($data['product']->id); ?>" method="POST">
                 <textarea name="message_body" class="modal-textarea" placeholder="Hi, is this still available? I am interested..." required></textarea>
                 <button type="submit" class="btn-send-real">Send Message</button>
             </form>
         </div>
     </div>
 
-    <script src="<?php echo URLROOT; ?>/js/productDetails.js"></script>
+    <script src="<?php echo URLROOT; ?>/js/productDetails.js?v=<?php echo time(); ?>"></script>
 
 
 </body>

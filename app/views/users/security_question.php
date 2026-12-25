@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Security Question - CampusKart</title>
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/loginStyles.css">
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 <body>
 
@@ -27,8 +28,6 @@
                     <?php echo $data['error_msg']; ?>
                 </div>
             <?php endif; ?>
-
-            <input type="hidden" name="user_id" value="<?php echo $data['user_id']; ?>">
 
             <label>Question: <strong>What is your favorite book?</strong></label>
             <input type="text" name="security_answer" placeholder="Enter your answer" required autocomplete="off">

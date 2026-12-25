@@ -13,43 +13,48 @@
         .btn-update { width: 100%; padding: 12px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 10px; }
         .btn-update:hover { background: #2ecc71; }
     </style>
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 <body>
 
-    <header style="background-color: #5dade2; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; color: white;">
-        <div style="font-size: 24px; font-weight: bold;">Edit User</div>
-        <a href="<?php echo URLROOT; ?>/admin/users" style="background: white; color: #5dade2; padding: 8px 15px; text-decoration: none; border-radius: 5px; font-weight: bold;">
-            <i class="fas fa-arrow-left"></i> Cancel
-        </a>
-    </header>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="<?php echo URLROOT; ?>/admin/index" class="logo">CampusKart Admin</a>
+            <a href="<?php echo URLROOT; ?>/admin/users" class="btn-back">Back to User List</a>
+        </div>
+    </nav>
 
     <div class="form-container">
-        <form action="<?php echo URLROOT; ?>/admin/edit_user/<?php echo $data['id']; ?>" method="POST">
+        <h2 class="header-title">Edit User</h2>
+        <form action="<?php echo URLROOT; ?>/admin/edit_user/<?php echo e($data['id']); ?>" method="POST">
+            <?php echo csrf_field(); ?>
             
             <div class="form-group">
                 <label>Full Name</label>
-                <input type="text" name="fullname" class="form-control" value="<?php echo $data['fullname']; ?>" required>
+                <input type="text" name="fullname" class="form-control" value="<?php echo e($data['fullname']); ?>" required>
             </div>
 
             <div class="form-row">
                 <div class="col form-group">
                     <label>Email</label>
-                    <input type="email" name="email" class="form-control" value="<?php echo $data['email']; ?>" required>
+                    <input type="email" name="email" class="form-control" value="<?php echo e($data['email']); ?>" required>
+                    <span class="invalid-feedback"><?php echo $data['email_err']; ?></span>
                 </div>
                 <div class="col form-group">
                     <label>Mobile</label>
-                    <input type="text" name="mobile" class="form-control" value="<?php echo $data['mobile']; ?>" required>
+                    <input type="text" name="mobile" class="form-control" value="<?php echo e($data['mobile']); ?>" required>
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="col form-group">
                     <label>ID</label>
-                    <input type="text" name="student_id" class="form-control" value="<?php echo $data['student_id']; ?>" required>
+                    <input type="text" name="student_id" class="form-control" value="<?php echo e($data['student_id']); ?>" required>
+                    <span class="invalid-feedback"><?php echo $data['student_id_err']; ?></span>
                 </div>
                 <div class="col form-group">
                     <label>Batch</label>
-                    <input type="text" name="batch" class="form-control" value="<?php echo $data['batch']; ?>">
+                    <input type="text" name="batch" class="form-control" value="<?php echo e($data['batch']); ?>">
                 </div>
             </div>
 
@@ -60,6 +65,9 @@
                         <option value="CSE" <?php echo ($data['department'] == 'CSE') ? 'selected' : ''; ?>>CSE</option>
                         <option value="EEE" <?php echo ($data['department'] == 'EEE') ? 'selected' : ''; ?>>EEE</option>
                         <option value="BBA" <?php echo ($data['department'] == 'BBA') ? 'selected' : ''; ?>>BBA</option>
+                        <option value="Arch" <?php echo ($data['department'] == 'Arch') ? 'selected' : ''; ?>>Architecture</option>
+                        <option value="Law" <?php echo ($data['department'] == 'Law') ? 'selected' : ''; ?>>Law</option>
+                        <option value="English" <?php echo ($data['department'] == 'English') ? 'selected' : ''; ?>>English</option>
                         <option value="Admin Panel" <?php echo ($data['department'] == 'Admin Panel') ? 'selected' : ''; ?>>Admin Panel</option>
                     </select>
                 </div>

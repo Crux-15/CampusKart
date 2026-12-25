@@ -1,230 +1,256 @@
-# CampusKart 🛒🎓
-### A Peer-to-Peer Marketplace for University Students
+<p align="center">
+  <img src="docs/screenshots/banner.png" width="100%" alt="A price tag that reads: CampusKart, the campus marketplace where an admin checks every student and every listing. Behind it, the home page on a computer and on a phone.">
+</p>
 
-CampusKart is a dedicated peer-to-peer marketplace platform built specifically for university students. It facilitates buying, selling, and exchanging academic resources — books, electronics, accessories — within a trusted campus community, moderated by admins who verify every user and listing before it goes live.
+<h1 align="center">CampusKart</h1>
 
-> Built as a course project for **Web Technologies** at **American International University-Bangladesh (AIUB)**.
+<p align="center">
+  A marketplace where university students buy and sell the things they no longer need:<br>
+  books, calculators, laptops, watches and more.
+</p>
 
----
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-8-07394c?logo=php&logoColor=white" alt="PHP 8">
+  <img src="https://img.shields.io/badge/MySQL_%2F_MariaDB-PDO-07394c?logo=mariadb&logoColor=white" alt="MySQL or MariaDB through PDO">
+  <img src="https://img.shields.io/badge/JavaScript-no_framework-07394c?logo=javascript&logoColor=white" alt="JavaScript, no framework">
+  <img src="https://img.shields.io/badge/Apache-XAMPP-07394c?logo=xampp&logoColor=white" alt="Apache, XAMPP">
+  <img src="https://img.shields.io/badge/Pattern-custom_MVC-355aff" alt="Custom MVC">
+</p>
 
-## 🖼️ Screenshots
-
-> Signup: <img width="1863" height="870" alt="image" src="https://github.com/user-attachments/assets/b2c94f4d-7bce-4588-a29c-c700f9eed89e" />
-> Login: <img width="1864" height="874" alt="image" src="https://github.com/user-attachments/assets/719e2ea6-f2aa-4bad-8b91-ebfd31cf3d59" />
-> Admin Dashboard: <img width="1862" height="873" alt="image" src="https://github.com/user-attachments/assets/6825b899-8100-4d76-8b60-43c0aafb9696" />
-> User List: <img width="1843" height="871" alt="image" src="https://github.com/user-attachments/assets/8486f13e-7bba-4995-af64-d6d6762184bc" />
-> User Search(AJAX): <img width="1862" height="872" alt="image" src="https://github.com/user-attachments/assets/e101b0d8-af06-4c46-a802-7d24efe0db5b" />
-> User Requests: <img width="1864" height="872" alt="image" src="https://github.com/user-attachments/assets/d2782842-941e-4dc3-9af9-bd014eae194d" />
-> Product Requests: <img width="1854" height="848" alt="image" src="https://github.com/user-attachments/assets/1e831d16-b095-4da5-bf18-ded8bd520ae4" />
-> Create Admin Page: <img width="1850" height="859" alt="image" src="https://github.com/user-attachments/assets/a543d9cb-04cc-4690-8d76-3e94bead7b8f" />
-> Product List: <img width="1845" height="869" alt="image" src="https://github.com/user-attachments/assets/504f4b77-1504-46d6-b04f-4e4ad619b302" />
-> Product Search(AJAX): <img width="1864" height="873" alt="image" src="https://github.com/user-attachments/assets/e8322d90-d0ac-46c0-9fe9-012904833d18" />
-> Student Dashboard: <img width="1843" height="869" alt="image" src="https://github.com/user-attachments/assets/cc70d570-61d8-4760-b747-d7f1bb95b4c0" />
-> Filter Product(Min-Max Price Range): <img width="1863" height="870" alt="image" src="https://github.com/user-attachments/assets/624de944-5391-4c10-b3d2-a5ae4f1a751d" />
-> Search By Product Name: <img width="1863" height="874" alt="image" src="https://github.com/user-attachments/assets/888d80fd-a982-4565-b947-34c889a0e878" />
-> Message Page(Real Time Messaging by Product): <img width="1842" height="873" alt="image" src="https://github.com/user-attachments/assets/1e67786d-5865-49e5-9a22-57405bccc19e" />
-> View Product Details Page: <img width="1863" height="870" alt="image" src="https://github.com/user-attachments/assets/60ac8dbb-10ae-413a-9a6b-e2bd668327c4" />
-> View Product Details Page(After press "I'm Interested" & The Buyer's phone number is sent to the seller ): <img width="1864" height="873" alt="image" src="https://github.com/user-attachments/assets/39404bbd-e68c-401b-b5d2-1f3eea12c4c1" />
-> View Product Details Page(After Clicking on "Send Message" Button): <img width="1861" height="874" alt="image" src="https://github.com/user-attachments/assets/2a6501fd-919b-437a-9cb1-6e20382ee8b2" />
-> Notification Tab: <img width="1864" height="875" alt="image" src="https://github.com/user-attachments/assets/2011e298-f75f-4e7d-9ee8-6a47033db918" />
-> Sell Post Page: <img width="1838" height="872" alt="image" src="https://github.com/user-attachments/assets/180d1565-c154-4a18-b4fb-dd320a6be3fa" />
----
-
-## 🚀 Key Features
-
-### 👨‍🎓 For Students
-- **Secure Authentication** — Registration with a "Security Question" based password recovery system
-- **Real-Time Messaging** — Built-in AJAX chat to negotiate prices privately without page reloads
-- **Smart Search & Filtering** — Filter products by price, category, and keyword dynamically
-- **Ad Management** — List items, edit listings, and mark items as "Sold"
-- **Approval Workflow** — New accounts and product listings require Admin approval before going live
-
-### 🛡️ For Admins
-- **Moderation Dashboard** — Live counters for pending users and pending products
-- **Student ID Verification** — Admins verify Student IDs before granting platform access
-- **Content Control** — Full CRUD to delete inappropriate listings or suspend users
-- **AJAX Search** — Instantly search through user records without page reloads
+<p align="center">
+  <a href="#a-look-inside"><b>Screenshots</b></a> &nbsp;|&nbsp;
+  <a href="#features"><b>Features</b></a> &nbsp;|&nbsp;
+  <a href="#run-it-on-your-computer"><b>Run it</b></a> &nbsp;|&nbsp;
+  <a href="#demo-accounts"><b>Demo accounts</b></a> &nbsp;|&nbsp;
+  <a href="#how-the-code-is-organised"><b>Code</b></a>
+</p>
 
 ---
 
-## 🛠️ Technology Stack
+Selling a used textbook in a public group means dealing with strangers. CampusKart keeps it on campus. An admin checks each student ID before the account opens, and checks each item before anyone can see it.
 
-| Layer | Technology |
-|-------|-----------|
-| Backend | PHP (Custom MVC Architecture) |
-| Database Access | PDO (Prepared Statements) |
-| Frontend | HTML5, CSS3, Vanilla JavaScript + AJAX |
-| Database | MySQL / MariaDB |
-| Server | Apache (XAMPP) |
+I built it for the **Web Technologies** course at **American International University-Bangladesh (AIUB)**, in plain PHP with no framework.
 
----
+<img src="docs/screenshots/how-it-works.png" width="100%" alt="How it works: a student signs up and the admin checks the student. Once approved, the student posts an item with a photo and the admin checks the item. Once approved, the item goes live, and a buyer shows interest or sends a message. An edited item goes back to the admin.">
 
-## 📂 Project Architecture (MVC)
+## A look inside
 
-This project follows a strict MVC pattern — no spaghetti code, no mixed concerns.
+### Find something
+
+Search by name, then narrow the list by price, category or date.
+
+<img src="docs/screenshots/home.png" width="100%" alt="Home page with product cards, a search box and a filter panel">
+
+### Check the item, then talk to the seller
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/product.png" alt="Product page for a Raspberry Pi 5 with its price, condition, description and seller"></td>
+    <td width="50%"><img src="docs/screenshots/messages.png" alt="Inbox with a conversation about the price of a Raspberry Pi 5"></td>
+  </tr>
+  <tr>
+    <td>Price, condition and seller on one page. <b>I'm Interested</b> gives the seller your number, and you can take it back.</td>
+    <td>One conversation per person. Every message shows which item it is about.</td>
+  </tr>
+</table>
+
+### Keep the marketplace clean
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/admin-dashboard.png" alt="Admin dashboard with counts of waiting students and items"></td>
+    <td width="50%"><img src="docs/screenshots/admin-approvals.png" alt="Admin page with two items waiting to be approved or rejected"></td>
+  </tr>
+  <tr>
+    <td>The dashboard shows how many students and items are waiting.</td>
+    <td>A new item waits here until an admin approves or rejects it.</td>
+  </tr>
+</table>
+
+### Use it on a phone
+
+<img src="docs/screenshots/phones.png" width="100%" alt="Home, product and inbox pages on three phones">
+
+<details>
+<summary><b>More screenshots</b></summary>
+<br>
+
+**The seller's view: who is interested, and how to reach them**
+
+<img src="docs/screenshots/buyers.png" width="100%" alt="A seller's own item with a list of interested buyers and their phone numbers">
+
+**The admin's user list**
+
+<img src="docs/screenshots/admin-users.png" width="100%" alt="Admin list of all users with their ID, contact details and status">
+
+</details>
+
+<sub>Every person, phone number and conversation in these pictures is made up.</sub>
+
+## Features
+
+**For students**
+
+- Sign in with a student ID or an email address
+- Get title suggestions while typing in the search box
+- Sell in six categories: Books, Stationery, Electronics, Accessories, Furniture and Home Rent
+- Add a photo to every item: one without a photo is refused
+- Edit or delete your own items: an edited item goes back to the admin for a new check
+- See which buyers are interested in your item, with their phone numbers
+- Reply to messages without reloading the page
+- See the newest items from other students under Notifications
+- Reset a forgotten password with a security question
+
+**For admins**
+
+- Approve or reject new students and new items
+- Search users by student ID or name, and items by title or category
+- Edit or delete users, delete items, and create other admins
+- Open the student view to see what students see
+
+**Security**
+
+- Passwords are stored hashed, never as plain text
+- Every value reaches the database through a prepared statement
+- User text is escaped before it is shown on a page
+- Admin actions carry a CSRF token
+- Item photos are opened and checked, so a renamed file is refused
+- Five wrong security answers lock the password reset for 15 minutes
+
+## Run it on your computer
+
+You need [XAMPP](https://www.apachefriends.org/) with PHP 8, and Git.
+
+**1. Get the code.** Put it in XAMPP's web folder:
+
+```bash
+cd C:/xampp/htdocs
+git clone https://github.com/Crux-15/CampusKart.git
+```
+
+On a Mac the folder is `/Applications/XAMPP/htdocs`.
+
+**2. Start Apache and MySQL** in the XAMPP Control Panel.
+
+**3. Import the demo database.** Open <http://localhost/phpmyadmin>, choose **Import** on the start page, and pick this file:
+
+```
+CampusKart/app/models/campuskart_demo.sql
+```
+
+It creates the `campuskart_db` database with made-up students, items and messages. You don't need to create anything first.
+
+**4. Open <http://localhost/CampusKart>** and sign in with one of the accounts below.
+
+### Demo accounts
+
+| Role | Email | ID | Password |
+|---|---|---|---|
+| Admin | `admin@campuskart.aiub` | `00-00000-0` | `123456` |
+| Student | `student@campuskart.aiub` | `25-10001-1` | `123456` |
+
+These are for trying it out on your own computer. Never put them on a public server.
+
+To see the whole flow, sell something as the student, then sign in as the admin and approve it.
+
+<details>
+<summary><b>Something not working?</b></summary>
+<br>
+
+| What you see | What to do |
+|---|---|
+| `Connection error` | Start MySQL in XAMPP and check that `campuskart_db` exists. If your MySQL has a password, add it in [`app/config/database.php`](app/config/database.php). |
+| `Table 'interests' already exists` during the import | You already have a `campuskart_db`. The import stopped and changed nothing. |
+| Pages open without styling, or links lead nowhere | The folder must be called `CampusKart`. To use another name or port, change `URLROOT` in [`public/index.php`](public/index.php) and `RewriteBase` in [`public/.htaccess`](public/.htaccess). |
+| `Unknown column 'reset_attempts'` | Your database is from an older version. Run the command below once. |
+
+```sql
+ALTER TABLE users
+  ADD reset_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  ADD reset_locked_until DATETIME DEFAULT NULL;
+```
+
+</details>
+
+## How the code is organised
+
+Every request goes to [`public/index.php`](public/index.php). It splits the address into a controller, a method and a value, so `/products/show/8` runs `ProductsController::show(8)`.
 
 ```
 CampusKart/
 ├── app/
 │   ├── config/
-│   │   └── database.php          # DB credentials & PDO connection
+│   │   ├── database.php              Database connection
+│   │   ├── helpers.php               Escaping, CSRF and price helpers
+│   │   └── Test/                     Selenium scripts
 │   ├── controllers/
-│   │   ├── AdminController.php   # Admin dashboard logic
-│   │   ├── PagesController.php   # Homepage & search
-│   │   ├── ProductsController.php# Listings CRUD
-│   │   └── UsersController.php   # Auth, profile, messages
+│   │   ├── AdminController.php       Dashboard, approvals, users
+│   │   ├── PagesController.php       Home page
+│   │   ├── ProductsController.php    Items, search, interest
+│   │   └── UsersController.php       Sign-in, profile, messages
 │   ├── models/
-│   │   ├── User.php              # User DB queries
-│   │   ├── Product.php           # Product DB queries
-│   │   ├── Message.php           # Chat DB queries
-│   │   └── campuskart_db.sql     # ← Full database dump (import this)
-│   └── views/
-│       ├── admin/                # Admin panel templates
-│       ├── pages/                # Homepage
-│       ├── products/             # Listings, add, edit, details
-│       └── users/                # Login, register, profile, chat
+│   │   ├── User.php, Product.php, Message.php
+│   │   └── campuskart_demo.sql       Demo database
+│   └── views/                        Pages for admin, products, users
+├── docs/screenshots/                 Pictures in this README
 └── public/
-    ├── index.php                 # Entry point & custom router
-    ├── .htaccess                 # URL rewriting rules
-    ├── css/                      # Page-specific stylesheets
-    ├── js/                       # AJAX & interactive scripts
-    └── img/                      # Uploaded product images
+    ├── index.php                     Entry point and router
+    ├── css/                          Page styles, plus theme.css for the shared look
+    ├── js/                           Search, inbox and form scripts
+    └── img/                          Logo and uploaded photos
 ```
 
-**How the router works:** Every request hits `public/index.php`, which parses the URL (e.g. `/products/show/5`) and dynamically dispatches to the correct Controller and Method — no framework needed.
+<details>
+<summary><b>Main addresses</b></summary>
+<br>
 
----
+| Address | Page |
+|---|---|
+| `/users/login` | Sign in |
+| `/users/register` | Sign up |
+| `/users/forgot_password` | Reset a password |
+| `/pages/index` | Home page |
+| `/products/show/{id}` | One item |
+| `/products/add` | Sell an item |
+| `/products/listings` | Your own items |
+| `/users/messages` | Inbox |
+| `/users/account` | Your profile |
+| `/admin/index` | Admin dashboard |
+| `/admin/pending_users` | Students waiting for approval |
+| `/admin/pending_products` | Items waiting for approval |
+| `/admin/users` | All users |
+| `/admin/products` | All items |
+| `/admin/create_admin` | Create an admin |
 
-## ⚙️ Local Setup Guide
+</details>
 
-Follow these steps to run CampusKart on your machine using XAMPP.
+<details>
+<summary><b>Browser tests</b></summary>
+<br>
 
-### Prerequisites
-- [XAMPP](https://www.apachefriends.org/) (includes Apache + MySQL + PHP 8.x)
-- A web browser
-
----
-
-### Step 1 — Clone or Download the Project
+Four [Selenium](https://www.selenium.dev/) scripts in [`app/config/Test`](app/config/Test) click through the site in Chrome: sign up, sell an item, approve an item and create an admin. They add real rows, so run them on the demo database only.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/CampusKart.git
+pip install selenium
+python app/config/Test/ApproveProduct.py
 ```
 
-Or download the ZIP and extract it.
+Before you run `CreateSell.py`, change its sign-in to the demo student and `image_path` to a photo on your computer.
 
----
+</details>
 
-### Step 2 — Move to XAMPP's Web Root
+## Author
 
-Place the project folder inside XAMPP's `htdocs` directory:
+**SADMAN SAKIB**<br>
+B.Sc. in Computer Science, American International University-Bangladesh (AIUB)
 
-```
-C:\xampp\htdocs\CampusKart\       ← Windows
-/Applications/XAMPP/htdocs/CampusKart/   ← macOS
-```
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-SADMAN_SAKIB-355aff)](https://www.linkedin.com/in/sadmaan-sakib/)
+[![GitHub](https://img.shields.io/badge/GitHub-Crux--15-07394c?logo=github&logoColor=white)](https://github.com/Crux-15)
 
-The final structure should look like:
-```
-htdocs/
-└── CampusKart/
-    ├── app/
-    ├── public/
-    └── .htaccess
-```
+## License
 
----
+© 2026 **SADMAN SAKIB**. All rights reserved.
 
-### Step 3 — Import the Database
+This project was made for the Web Technologies course at AIUB. The code, design and related assets belong to the author. You may not copy, reproduce, distribute, modify or use any part of it for commercial purposes without written permission from the author. Plagiarism and code theft will be treated as copyright violations.
 
-1. Start **Apache** and **MySQL** from the XAMPP Control Panel
-2. Open your browser and go to: `http://localhost/phpmyadmin`
-3. Click **"New"** in the left sidebar
-4. Create a database named exactly: **`campuskart_db`**
-5. Select the new database, click the **"Import"** tab
-6. Click **"Choose File"** and select:
-   ```
-   CampusKart/app/models/campuskart_db.sql
-   ```
-7. Click **"Go"** — all tables and sample data will be imported
-
-The database contains these tables: `users`, `products`, `messages`, `interests`, `orders`
-
----
-
-### Step 4 — Configure the URL
-
-Open `public/index.php` and make sure line 5 matches your setup:
-
-```php
-define('URLROOT', 'http://localhost/CampusKart');
-```
-
-> If you renamed the folder, update `CampusKart` to match your folder name.
-
-The database credentials in `app/config/database.php` use XAMPP defaults (`root` / no password) — no changes needed for a standard XAMPP install.
-
----
-
-### Step 5 — Run the Project
-
-Open your browser and go to:
-
-```
-http://localhost/CampusKart
-```
-
-You should see the login page. Use the demo accounts below to explore.
-
----
-
-## 🔑 Demo Accounts
-
-| Role | Email | Password |
-|------|-------|----------|
-| 🛡️ Admin | `admin@campuskart.aiub` | `123456` |
-| 👨‍🎓 Student | `23-50636-1@aiub.edu` | `123456` |
-
-> ⚠️ These are demo credentials for local testing only. Change passwords before any real deployment.
-
----
-
-## 🗺️ Key Routes
-
-| URL | Description |
-|-----|-------------|
-| `/users/login` | Login page |
-| `/users/register` | Student registration |
-| `/pages/index` | Homepage & product feed |
-| `/products/show/{id}` | Product detail & chat |
-| `/products/add` | List a new item for sale |
-| `/products/listings` | Your active listings |
-| `/users/messages` | Inbox |
-| `/admin/index` | Admin dashboard *(admin only)* |
-| `/admin/pendingUsers` | Approve new students *(admin only)* |
-| `/admin/pendingProducts` | Approve new listings *(admin only)* |
-
----
-
-## 🧑‍💻 Author
-
-**SADMAN SAKIB**
-Student, B.Sc. in Computer Science
-American International University-Bangladesh (AIUB)
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?logo=linkedin)](https://www.linkedin.com/in/sadmaan-sakib/)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-black?logo=github)](https://github.com/Crux-15)
-
----
-
-## 📄 License & Copyright
-
-© 2026 **SADMAN SAKIB**. All Rights Reserved.
-
-This project was developed for academic purposes as part of the Web Technologies course at AIUB. The codebase, design, and all associated assets are the sole intellectual property of the author.
-
-**Unauthorized use is strictly prohibited.** You may not copy, reproduce, distribute, modify, or use any part of this project — in whole or in part — for commercial purposes without explicit written permission from the author.
-
-Any form of plagiarism, code theft, or commercial exploitation will be treated as a copyright violation and pursued accordingly under applicable intellectual property law.
-
-> If you'd like to use or reference this project, please reach out via LinkedIn or GitHub first.
+If you would like to use or reference this project, please ask first on LinkedIn or GitHub.

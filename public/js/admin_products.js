@@ -27,7 +27,7 @@ searchInput.addEventListener('keyup', function() {
             // Image Logic
             let imgHtml = '';
             if(product.image && product.image !== 'no_image.png') {
-                imgHtml = `<img src="${rootUrl}/img/${product.image}" class="admin-product-img">`;
+                imgHtml = `<img src="${rootUrl}/img/${escapeHtml(product.image)}" class="admin-product-img">`;
             } else {
                 imgHtml = `<div class="admin-product-img" style="background:#eee; display:flex; align-items:center; justify-content:center; font-size:10px; color:#999;">No Img</div>`;
             }
@@ -36,25 +36,21 @@ searchInput.addEventListener('keyup', function() {
                 <tr>
                     <td>${imgHtml}</td>
                     <td>
-                        <strong>${product.title}</strong><br>
-                        <small style="color:rgb(53,90,255); font-weight:bold;">${product.price} Tk</small>
+                        <strong>${escapeHtml(product.title)}</strong><br>
+                        <small style="color:rgb(53,90,255); font-weight:bold;">${escapeHtml(Number(product.price).toLocaleString("en-US"))} Tk</small>
                     </td>
                     <td>
-                        <div style="font-weight:500;">${product.fullname}</div>
-                        <small style="color:#666;">ID: ${product.student_id}</small>
+                        <div style="font-weight:500;">${escapeHtml(product.fullname)}</div>
+                        <small style="color:#666;">ID: ${escapeHtml(product.student_id)}</small>
                     </td>
                     <td>
                         <span class="status-badge ${statusClass}">
-                            ${product.status}
+                            ${escapeHtml(product.status)}
                         </span><br>
-                        <small style="color:#777;">${product.category}</small>
+                        <small style="color:#777;">${escapeHtml(product.category)}</small>
                     </td>
                     <td>
-                        <a href="${rootUrl}/admin/delete_product/${product.id}" 
-                           class="btn-action btn-reject"
-                           onclick="return confirm('Permanently delete this product?');">
-                           Delete
-                        </a>
+                        ${deleteButton(rootUrl + '/admin/delete_product/' + product.id, 'Permanently delete this product?')}
                     </td>
                 </tr>
             `;

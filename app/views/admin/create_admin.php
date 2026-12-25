@@ -32,49 +32,49 @@
             padding-bottom: 10px;
         }
     </style>
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 <body>
 
-    <header style="background-color: #5dade2; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; color: white;">
-        <div style="font-size: 24px; font-weight: bold;">CampusKart Admin</div>
-        <div>
-            <a href="<?php echo URLROOT; ?>/admin/index" style="background: white; color: #5dade2; padding: 8px 15px; text-decoration: none; border-radius: 5px; font-weight: bold;">
-                <i class="fas fa-arrow-left"></i> Back to Dashboard
-            </a>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="<?php echo URLROOT; ?>/admin/index" class="logo">CampusKart Admin</a>
+            <a href="<?php echo URLROOT; ?>/admin/index" class="btn-back">Back to Dashboard</a>
         </div>
-    </header>
+    </nav>
 
     <div class="form-container">
         <h2 class="header-title">Create New Admin Account</h2>
         
         <form action="<?php echo URLROOT; ?>/admin/create_admin" method="POST">
+            <?php echo csrf_field(); ?>
             
             <div class="form-group">
                 <label>Full Name</label>
-                <input type="text" name="fullname" class="form-control" value="<?php echo $data['fullname']; ?>" required>
+                <input type="text" name="fullname" class="form-control" value="<?php echo e($data['fullname']); ?>" required>
             </div>
 
             <div class="form-row">
                 <div class="col form-group">
                     <label>Email Address</label>
-                    <input type="email" name="email" class="form-control <?php echo (!empty($data['email_err'])) ? 'is-invalid' : ''; ?>" value="<?php echo $data['email']; ?>" required>
+                    <input type="email" name="email" class="form-control <?php echo (!empty($data['email_err'])) ? 'is-invalid' : ''; ?>" value="<?php echo e($data['email']); ?>" required>
                     <span class="invalid-feedback"><?php echo $data['email_err']; ?></span>
                 </div>
                 <div class="col form-group">
                     <label>Mobile Number</label>
-                    <input type="text" name="mobile" class="form-control" value="<?php echo $data['mobile']; ?>" required>
+                    <input type="text" name="mobile" class="form-control" value="<?php echo e($data['mobile']); ?>" required>
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="col form-group">
                     <label>Student/Admin ID</label>
-                    <input type="text" name="student_id" class="form-control <?php echo (!empty($data['student_id_err'])) ? 'is-invalid' : ''; ?>" value="<?php echo $data['student_id']; ?>" required>
+                    <input type="text" name="student_id" class="form-control <?php echo (!empty($data['student_id_err'])) ? 'is-invalid' : ''; ?>" value="<?php echo e($data['student_id']); ?>" required>
                     <span class="invalid-feedback"><?php echo $data['student_id_err']; ?></span>
                 </div>
                 <div class="col form-group">
                     <label>Batch (Optional)</label>
-                    <input type="text" name="batch" class="form-control" value="<?php echo $data['batch']; ?>">
+                    <input type="text" name="batch" class="form-control" value="<?php echo e($data['batch']); ?>">
                 </div>
             </div>
 
@@ -112,7 +112,7 @@
 
             <div class="form-group">
                 <label>Security Question (Favorite Book)</label>
-                <input type="text" name="security_answer" class="form-control" placeholder="e.g. Harry Potter" value="<?php echo $data['security_answer']; ?>" required>
+                <input type="text" name="security_answer" class="form-control" placeholder="e.g. Harry Potter" value="<?php echo e($data['security_answer']); ?>" required>
             </div>
 
             <button type="submit" class="btn-submit">Create Admin</button>

@@ -4,13 +4,13 @@ class PagesController {
     private $userModel; // Added User Model
 
     public function __construct() {
-        // 1. Force Login
+        // Force Login
         if(!isset($_SESSION['user_id'])) {
             header('location: ' . URLROOT . '/users/login');
             exit;
         }
 
-        // 2. Load Models
+        // Load Models
         require_once APPROOT . '/models/Product.php';
         require_once APPROOT . '/models/User.php'; // Load User Model
         
@@ -22,8 +22,8 @@ class PagesController {
         
         // CHECK: Is it a search request?
         if(isset($_GET['search']) && !empty($_GET['search'])) {
-            // Yes -> Get filtered products
-            $products = $this->productModel->searchProducts($_GET['search']);
+            // Yes -> Get filtered products (approved only)
+            $products = $this->productModel->getFilteredProducts(['search' => trim($_GET['search'])]);
         } else {
             // No -> Get all products
             $products = $this->productModel->getProducts();

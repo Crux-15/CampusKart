@@ -3,9 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Users - CampusKart Admin</title>
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/homepageStyles.css">
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/adminStyles.css">
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 
 <body>
@@ -47,33 +49,33 @@
                     <?php foreach ($data['users'] as $user): ?>
                         <tr>
                             <td>
-                                <strong><?php echo $user->fullname; ?></strong><br>
-                                <small style="color:#777;"><?php echo $user->gender; ?></small>
+                                <strong><?php echo e($user->fullname); ?></strong><br>
+                                <small style="color:#777;"><?php echo e($user->gender); ?></small>
                             </td>
                             <td>
-                                <span style="color:rgb(53,90,255); font-weight:bold;"><?php echo $user->student_id; ?></span><br>
-                                <small><?php echo $user->department; ?></small>
+                                <span style="color:rgb(53,90,255); font-weight:bold;"><?php echo e($user->student_id); ?></span><br>
+                                <small><?php echo e($user->department); ?></small>
                             </td>
                             <td>
-                                <div>&#9993; <?php echo $user->email; ?></div>
-                                <div style="margin-top:4px;">&#128222; <?php echo $user->mobile; ?></div>
+                                <div>&#9993; <?php echo e($user->email); ?></div>
+                                <div style="margin-top:4px;">&#128222; <?php echo e($user->mobile); ?></div>
                             </td>
                             <td>
                                 <span class="status-badge <?php echo ($user->status == 'approved') ? 'status-approved' : 'status-pending'; ?>">
-                                    <?php echo $user->status; ?>
+                                    <?php echo e($user->status); ?>
                                 </span>
                             </td>
                             <td style="display:flex; gap:10px;">
-                                <a href="<?php echo URLROOT; ?>/admin/edit_user/<?php echo $user->id; ?>"
-                                    class="btn-action" style="background-color: #f39c12; color:white; padding:5px 10px; border-radius:4px; text-decoration:none;">
+                                <a href="<?php echo URLROOT; ?>/admin/edit_user/<?php echo e($user->id); ?>"
+                                    class="btn-action btn-edit">
                                     Edit
                                 </a>
 
-                                <a href="<?php echo URLROOT; ?>/admin/delete_user/<?php echo $user->id; ?>"
-                                    class="btn-action btn-reject"
-                                    onclick="return confirm('Are you sure? This will PERMANENTLY remove this user from the database.');">
-                                    Delete
-                                </a>
+                                <form action="<?php echo URLROOT; ?>/admin/delete_user/<?php echo e($user->id); ?>" method="POST" style="display:inline;"
+                                    onsubmit="return confirm('Are you sure? This will PERMANENTLY remove this user from the database.');">
+                                    <?php echo csrf_field(); ?>
+                                    <button type="submit" class="btn-action btn-reject">Delete</button>
+                                </form>
                             </td>
                         </tr>
                     <?php endforeach; ?>
@@ -85,9 +87,11 @@
 
     <script>
         const rootUrl = "<?php echo URLROOT; ?>";
+        const csrfToken = "<?php echo csrf_token(); ?>";
     </script>
 
-    <script src="<?php echo URLROOT; ?>/js/admin_users.js"></script>
+    <script src="<?php echo URLROOT; ?>/js/admin_common.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo URLROOT; ?>/js/admin_users.js?v=<?php echo time(); ?>"></script>
 
 </body>
 

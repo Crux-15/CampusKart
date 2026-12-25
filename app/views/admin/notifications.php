@@ -7,6 +7,7 @@
     
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/adminNotifications.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 <body>
 
@@ -46,7 +47,7 @@
                     <div class="notif-content">
                         <div class="notif-title">New User Registration</div>
                         <div class="notif-desc">
-                            <strong><?php echo $user->fullname; ?></strong> (<?php echo $user->department; ?>) wants to join.
+                            <strong><?php echo e($user->fullname); ?></strong> (<?php echo e($user->department); ?>) wants to join.
                         </div>
                     </div>
                     <div class="notif-action">
@@ -63,7 +64,7 @@
                     <div class="notif-content">
                         <div class="notif-title">New Product Listing</div>
                         <div class="notif-desc">
-                            New item <strong>"<?php echo $product->title; ?>"</strong> added in <?php echo $product->category; ?>.
+                            New item <strong>"<?php echo e($product->title); ?>"</strong> added in <?php echo e($product->category); ?>.
                         </div>
                     </div>
                     <div class="notif-action">

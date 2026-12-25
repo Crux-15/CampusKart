@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New Password - CampusKart</title>
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/loginStyles.css">
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 <body>
 

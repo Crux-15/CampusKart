@@ -1,10 +1,9 @@
 <?php
-    // --- GROUPING LOGIC ---
     // Group messages by the "Other Person" (Conversation Partner)
     $conversations = [];
     if (!empty($data['messages'])) {
         foreach ($data['messages'] as $msg) {
-            // The "Other Person" ID comes from our smart Model query
+            // The "Other Person" ID comes from/ Model query
             $partnerId = $msg->other_id;
 
             $conversations[$partnerId]['partner_info'] = [
@@ -21,7 +20,7 @@
         }
     }
 
-    // --- SORTING LOGIC (NEW) ---
+    // --- SORTING LOGIC ---
     // Sort conversations so the one with the MOST RECENT message is at the top
     uasort($conversations, function($a, $b) {
         // Get the last message (newest) from conversation A and B
@@ -37,9 +36,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Messages - CampusKart</title>
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/homepageStyles.css">
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/inboxStyles.css">
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 <body>
 
@@ -52,17 +53,17 @@
             <div class="user-actions">
                 <div class="profile-dropdown">
                     <?php if(!empty($data['user']->profile_image)): ?>
-                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo $data['user']->profile_image; ?>" 
+                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo e($data['user']->profile_image); ?>" 
                              style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid white; cursor: pointer;">
                     <?php else: ?>
                         <div class="avatar-circle">
-                            <?php echo substr($data['user']->fullname, 0, 1); ?>
+                            <?php echo e(substr($data['user']->fullname, 0, 1)); ?>
                         </div>
                     <?php endif; ?>
                     
                     <div class="dropdown-menu">
                         <div class="user-info">
-                            <strong><?php echo $data['user']->fullname; ?></strong>
+                            <strong><?php echo e($data['user']->fullname); ?></strong>
                             <small>Student</small>
                         </div>
                         <hr>
@@ -104,17 +105,17 @@
                 <div class="conversation-header" style="display: flex; justify-content: space-between; align-items: center;">
                     <div class="sender-profile">
                         <?php if(!empty($chat['partner_info']['image'])): ?>
-                            <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo $chat['partner_info']['image']; ?>" class="convo-avatar">
+                            <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo e($chat['partner_info']['image']); ?>" class="convo-avatar">
                         <?php else: ?>
                             <div class="avatar-circle small">
-                                <?php echo substr($chat['partner_info']['name'], 0, 1); ?>
+                                <?php echo e(substr($chat['partner_info']['name'], 0, 1)); ?>
                             </div>
                         <?php endif; ?>
-                        <h3 class="convo-name"><?php echo $chat['partner_info']['name']; ?></h3>
+                        <h3 class="convo-name"><?php echo e($chat['partner_info']['name']); ?></h3>
                     </div>
 
                     <form action="<?php echo URLROOT; ?>/users/delete_conversation" method="POST" class="delete-form">
-                        <input type="hidden" name="partner_id" value="<?php echo $chat['partner_info']['id']; ?>">
+                        <input type="hidden" name="partner_id" value="<?php echo e($chat['partner_info']['id']); ?>">
                         <button type="submit" class="btn-delete" title="Delete Conversation">
                             &#128465; </button>
                     </form>
@@ -129,10 +130,10 @@
                         <div class="msg-row <?php echo $isMe ? 'me' : 'them'; ?>">
                             <div class="msg-bubble">
                                 <div class="msg-meta">
-                                    <span class="product-badge"><?php echo $msg->product_title; ?></span>
+                                    <span class="product-badge"><?php echo e($msg->product_title); ?></span>
                                     <span><?php echo date('M d, h:i A', strtotime($msg->created_at)); ?></span>
                                 </div>
-                                <?php echo nl2br($msg->message); ?>
+                                <?php echo nl2br(e($msg->message)); ?>
                             </div>
                         </div>
 
@@ -141,8 +142,8 @@
 
                 <div class="reply-box">
                     <form action="<?php echo URLROOT; ?>/users/reply" method="POST" class="reply-form">
-                        <input type="hidden" name="receiver_id" value="<?php echo $chat['partner_info']['id']; ?>">
-                        <input type="hidden" name="product_id" value="<?php echo $chat['product_id']; ?>">
+                        <input type="hidden" name="receiver_id" value="<?php echo e($chat['partner_info']['id']); ?>">
+                        <input type="hidden" name="product_id" value="<?php echo e($chat['product_id']); ?>">
                         
                         <input type="text" name="message_body" class="reply-input" placeholder="Type a reply..." required>
                         <button type="submit" class="reply-btn">Send</button>

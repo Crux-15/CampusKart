@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/profileStyles.css">
     
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/profileCustomStyles.css">
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 
 <body>
@@ -25,17 +26,17 @@
                 <div class="profile-dropdown">
 
                     <?php if (!empty($data['user']->profile_image)): ?>
-                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo $data['user']->profile_image; ?>"
+                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo e($data['user']->profile_image); ?>"
                             style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid white; cursor: pointer;">
                     <?php else: ?>
                         <div class="avatar-circle">
-                            <?php echo substr($data['user']->fullname, 0, 1); ?>
+                            <?php echo e(substr($data['user']->fullname, 0, 1)); ?>
                         </div>
                     <?php endif; ?>
 
                     <div class="dropdown-menu">
                         <div class="user-info">
-                            <strong><?php echo $data['user']->fullname; ?></strong>
+                            <strong><?php echo e($data['user']->fullname); ?></strong>
                             <small>Student</small>
                         </div>
                         <hr>
@@ -74,11 +75,11 @@
                 <div style="position: relative; width: 120px; margin: 0 auto 20px;">
 
                     <?php if (!empty($data['user']->profile_image)): ?>
-                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo $data['user']->profile_image; ?>"
+                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo e($data['user']->profile_image); ?>"
                             style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 4px solid #f0f8ff;">
                     <?php else: ?>
                         <div class="profile-avatar-large">
-                            <?php echo substr($data['user']->fullname, 0, 1); ?>
+                            <?php echo e(substr($data['user']->fullname, 0, 1)); ?>
                         </div>
                     <?php endif; ?>
 
@@ -86,8 +87,8 @@
                     <input type="file" name="profile_photo" id="photo-upload" accept="image/*" onchange="this.form.submit()">
                 </div>
 
-                <h2><?php echo $data['user']->fullname; ?></h2>
-                <p><?php echo $data['user']->email; ?></p>
+                <h2><?php echo e($data['user']->fullname); ?></h2>
+                <p><?php echo e($data['user']->email); ?></p>
                 <span class="role-badge">Student Account</span>
             </aside>
 
@@ -101,43 +102,43 @@
 
                     <div class="info-item">
                         <label>Full Name</label>
-                        <input type="text" value="<?php echo $data['user']->fullname; ?>" class="value readonly-input" style="width:100%; padding:8px; border-radius:5px;" readonly>
+                        <input type="text" value="<?php echo e($data['user']->fullname); ?>" class="value readonly-input" style="width:100%; padding:8px; border-radius:5px;" readonly>
                     </div>
 
                     <div class="info-item">
                         <label>Student ID</label>
-                        <input type="text" value="<?php echo $data['user']->student_id; ?>" class="value readonly-input" style="width:100%; padding:8px; border-radius:5px;" readonly>
+                        <input type="text" value="<?php echo e($data['user']->student_id); ?>" class="value readonly-input" style="width:100%; padding:8px; border-radius:5px;" readonly>
                     </div>
 
                     <div class="info-item">
                         <label>Gender</label>
-                        <input type="text" value="<?php echo $data['user']->gender; ?>" class="value readonly-input" style="width:100%; padding:8px; border-radius:5px;" readonly>
+                        <input type="text" value="<?php echo e($data['user']->gender); ?>" class="value readonly-input" style="width:100%; padding:8px; border-radius:5px;" readonly>
                     </div>
 
                     <div class="info-item">
                         <label>University Email</label>
-                        <input type="text" value="<?php echo $data['user']->email; ?>" class="value readonly-input" style="width:100%; padding:8px; border-radius:5px;" readonly>
+                        <input type="text" value="<?php echo e($data['user']->email); ?>" class="value readonly-input" style="width:100%; padding:8px; border-radius:5px;" readonly>
                     </div>
 
                     <div class="info-item">
                         <label style="color: rgb(53, 90, 255);">Department</label>
-                        <input type="text" name="department" value="<?php echo $data['user']->department; ?>" class="value readonly-input" style="width:100%; padding:8px; border-radius:5px;" readonly>
+                        <input type="text" name="department" value="<?php echo e($data['user']->department); ?>" class="value readonly-input" style="width:100%; padding:8px; border-radius:5px;" readonly>
                     </div>
 
                     <div class="info-item">
                         <label style="color: rgb(53, 90, 255);">Batch / Semester</label>
-                        <input type="text" name="batch" value="<?php echo $data['user']->batch; ?>" class="value readonly-input" style="width:100%; padding:8px; border-radius:5px;">
+                        <input type="text" name="batch" value="<?php echo e($data['user']->batch); ?>" class="value readonly-input" style="width:100%; padding:8px; border-radius:5px;">
                     </div>
 
                     <div class="info-item">
                         <label style="color: rgb(53, 90, 255);">Mobile Number</label>
-                        <input type="text" name="mobile" value="<?php echo $data['user']->mobile; ?>" class="value editable-input" style="width:100%; padding:8px; border-radius:5px;">
+                        <input type="text" name="mobile" value="<?php echo e($data['user']->mobile); ?>" class="value editable-input" style="width:100%; padding:8px; border-radius:5px;">
                     </div>
 
                     <div class="info-item">
                         <label style="color: rgb(53, 90, 255);">Secondary Email (Optional)</label>
                         <input type="email" name="secondary_email" placeholder="Add backup email"
-                            value="<?php echo isset($data['user']->secondary_email) ? $data['user']->secondary_email : ''; ?>"
+                            value="<?php echo e(isset($data['user']->secondary_email) ? $data['user']->secondary_email : ''); ?>"
                             class="value editable-input" style="width:100%; padding:8px; border-radius:5px;">
                     </div>
 

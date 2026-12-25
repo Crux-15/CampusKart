@@ -7,6 +7,7 @@
     <title>CampusKart - Sell Item</title>
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/homepageStyles.css">
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/sellpageStyles.css">
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 
 <body>
@@ -21,17 +22,17 @@
             <div class="user-actions">
                 <div class="profile-dropdown">
                     <?php if (!empty($data['user']->profile_image)): ?>
-                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo $data['user']->profile_image; ?>"
+                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo e($data['user']->profile_image); ?>"
                             style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid white; cursor: pointer;">
                     <?php else: ?>
                         <div class="avatar-circle">
-                            <?php echo substr($data['user']->fullname, 0, 1); ?>
+                            <?php echo e(substr($data['user']->fullname, 0, 1)); ?>
                         </div>
                     <?php endif; ?>
 
                     <div class="dropdown-menu">
                         <div class="user-info">
-                            <strong><?php echo $data['user']->fullname; ?></strong>
+                            <strong><?php echo e($data['user']->fullname); ?></strong>
                             <small>Student</small>
                         </div>
                         <hr>
@@ -75,32 +76,30 @@
                     <h3>Item Details</h3>
 
                     <label>Product Title</label>
-                    <input type="text" name="title" placeholder="e.g. Casio fx-991ES Plus Calculator" required>
+                    <input type="text" name="title" placeholder="e.g. Casio fx-991ES Plus Calculator" value="<?php echo e($data['title'] ?? ''); ?>" required>
 
                     <div class="form-row">
                         <div class="form-group">
                             <label>Price (Tk)</label>
-                            <input type="number" name="price" placeholder="e.g. 500" required>
+                            <input type="number" name="price" placeholder="e.g. 500" value="<?php echo e($data['price'] ?? ''); ?>" required>
                         </div>
                         <div class="form-group">
                             <label>Category</label>
                             <select name="category" required>
-                                <option value="" disabled selected>Select Category</option>
-                                <option value="Books">Books</option>
-                                <option value="Stationery">Stationery</option>
-                                <option value="Electronics">Electronics</option>
-                                <option value="Accessories">Accessories</option>
-                                <option value="Furniture">Furniture</option>
-                                <option value="Others">Home Rent</option>
+                                <option value="" disabled <?php echo empty($data['category']) ? 'selected' : ''; ?>>Select Category</option>
+                                <?php foreach (['Books' => 'Books', 'Stationery' => 'Stationery', 'Electronics' => 'Electronics', 'Accessories' => 'Accessories', 'Furniture' => 'Furniture', 'Others' => 'Home Rent'] as $value => $label): ?>
+                                    <option value="<?php echo $value; ?>" <?php echo (($data['category'] ?? '') == $value) ? 'selected' : ''; ?>><?php echo $label; ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                     </div>
 
                     <label>Condition</label>
                     <div class="radio-group">
-                        <label><input type="radio" name="condition" value="New"> Brand New</label>
-                        <label><input type="radio" name="condition" value="Used" checked> Used (Like New)</label>
-                        <label><input type="radio" name="condition" value="Old"> Used (Fair)</label>
+                        <?php $condition = !empty($data['condition']) ? $data['condition'] : 'Used'; ?>
+                        <?php foreach (['New' => 'Brand New', 'Used' => 'Used (Like New)', 'Old' => 'Used (Fair)'] as $value => $label): ?>
+                            <label><input type="radio" name="condition" value="<?php echo $value; ?>" <?php echo ($condition == $value) ? 'checked' : ''; ?>> <?php echo $label; ?></label>
+                        <?php endforeach; ?>
                     </div>
                 </div>
 
@@ -108,14 +107,14 @@
                     <label>Description</label>
                     <textarea name="description" rows="5"
                         placeholder="Describe your item... (e.g. Used for 1 semester, minor scratches)"
-                        required></textarea>
+                        required><?php echo e($data['description'] ?? ''); ?></textarea>
                 </div>
 
                 <div class="form-section">
-                    <label>Upload Photos (Max 1)</label>
+                    <label>Upload Photo (Required, Max 1)</label>
 
                     <div class="upload-box" id="drop-area">
-                        <input type="file" name="product_image" id="file-upload" accept=".jpg, .jpeg, .png">
+                        <input type="file" name="product_image" id="file-upload" accept=".jpg, .jpeg, .png" required>
 
                         <div class="upload-content" id="upload-content">
                             <p>Drag & drop or click to upload</p>
@@ -125,8 +124,8 @@
                         <img id="preview-img" src="" alt="Image Preview" style="display: none; max-width: 100%; max-height: 200px; margin-top: 10px;">
                     </div>
 
-                    <p class="error-msg" id="file-error">
-                        &#9888; Invalid file format! Please upload a JPG, JPEG, or PNG image.
+                    <p class="error-msg" id="file-error" <?php echo !empty($data['image_err']) ? 'style="display: block;"' : ''; ?>>
+                        &#9888; A valid photo is required! Please upload a JPG, JPEG, or PNG image.
                     </p>
                 </div>
 

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CampusKart - Create Account</title>
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/signupStyles.css">
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 
 <body>
@@ -24,13 +25,13 @@
             <div class="form-group">
                 <label for="fullname">Full Name</label>
                 <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" 
-                       value="<?php echo $data['fullname']; ?>" required>
+                       value="<?php echo e($data['fullname']); ?>" required>
             </div>
 
             <div class="form-group">
                 <label for="email">University Email</label>
                 <input type="email" id="email" name="email" placeholder="student@university.edu" 
-                       value="<?php echo $data['email']; ?>" required>
+                       value="<?php echo e($data['email']); ?>" required>
                 <span style="color: red; font-size: 12px; display: block; margin-top: 5px;">
                     <?php echo $data['email_err']; ?>
                 </span>
@@ -40,7 +41,7 @@
                 <div class="form-group">
                     <label for="studentid">Student ID</label>
                     <input type="text" id="studentid" name="student_id" placeholder="XX-XXXXX-X" 
-                           value="<?php echo $data['student_id']; ?>" required>
+                           value="<?php echo e($data['student_id']); ?>" required>
                     <span style="color: red; font-size: 12px; display: block; margin-top: 5px;">
                         <?php echo $data['student_id_err']; ?>
                     </span>
@@ -48,7 +49,7 @@
                 <div class="form-group">
                     <label for="mobile">Mobile Number</label>
                     <input type="text" id="mobile" name="mobile" placeholder="01XXXXXXXXX" 
-                           value="<?php echo $data['mobile']; ?>" required>
+                           value="<?php echo e($data['mobile']); ?>" required>
                 </div>
             </div>
 
@@ -68,7 +69,7 @@
                 <div class="form-group">
                     <label for="batch">Batch / Semester</label>
                     <input type="text" id="batch" name="batch" placeholder="e.g. 22-1" 
-                           value="<?php echo $data['batch']; ?>" required>
+                           value="<?php echo e($data['batch']); ?>" required>
                 </div>
             </div>
 
