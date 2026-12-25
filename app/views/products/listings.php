@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/homepageStyles.css">
     
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/listingsStyles.css">
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 
 <body>
@@ -25,17 +26,17 @@
 
                 <div class="profile-dropdown">
                     <?php if (!empty($data['user']->profile_image)): ?>
-                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo $data['user']->profile_image; ?>"
+                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo e($data['user']->profile_image); ?>"
                             style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid white; cursor: pointer;">
                     <?php else: ?>
                         <div class="avatar-circle">
-                            <?php echo substr($data['user']->fullname, 0, 1); ?>
+                            <?php echo e(substr($data['user']->fullname, 0, 1)); ?>
                         </div>
                     <?php endif; ?>
 
                     <div class="dropdown-menu">
                         <div class="user-info">
-                            <strong><?php echo $data['user']->fullname; ?></strong>
+                            <strong><?php echo e($data['user']->fullname); ?></strong>
                             <small>Student</small>
                         </div>
                         <hr>
@@ -82,20 +83,20 @@
                     <div class="product-card">
                         <div class="card-image" style="background-color: #f9f9f9; padding: 0;">
                             <?php if ($product->image != 'no_image.png'): ?>
-                                <img src="<?php echo URLROOT; ?>/img/<?php echo $product->image; ?>" style="width:100%; height:100%; object-fit:cover;">
+                                <img src="<?php echo URLROOT; ?>/img/<?php echo e($product->image); ?>" style="width:100%; height:100%; object-fit:cover;">
                             <?php else: ?>
                                 <img src="<?php echo URLROOT; ?>/img/no_image.png" style="width:100%; height:100%; object-fit:cover; opacity: 0.5;">
                             <?php endif; ?>
                         </div>
                         <div class="card-details">
-                            <h4><?php echo $product->title; ?></h4>
-                            <p class="price"><?php echo $product->price; ?> Tk</p>
+                            <h4><?php echo e($product->title); ?></h4>
+                            <p class="price"><?php echo price($product->price); ?> Tk</p>
 
                             <div class="btn-group">
-                                <a href="<?php echo URLROOT; ?>/products/edit/<?php echo $product->productId; ?>" class="btn-update">
+                                <a href="<?php echo URLROOT; ?>/products/edit/<?php echo e($product->productId); ?>" class="btn-update">
                                     Update
                                 </a>
-                                <form action="<?php echo URLROOT; ?>/products/delete/<?php echo $product->productId; ?>" method="POST" style="flex:1;">
+                                <form action="<?php echo URLROOT; ?>/products/delete/<?php echo e($product->productId); ?>" method="POST" style="flex:1;">
                                     <button type="submit" class="btn-delete" onclick="return confirm('Delete this item permanently?');">
                                         Delete
                                     </button>

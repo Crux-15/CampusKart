@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CampusKart - Home</title>
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/homepageStyles.css">
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 
 <body>
@@ -35,17 +36,17 @@
 
                 <div class="profile-dropdown">
                     <?php if (!empty($data['user']->profile_image)): ?>
-                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo $data['user']->profile_image; ?>"
+                        <img src="<?php echo URLROOT; ?>/img/profiles/<?php echo e($data['user']->profile_image); ?>"
                             style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid white; cursor: pointer;">
                     <?php else: ?>
                         <div class="avatar-circle">
-                            <?php echo substr($data['user']->fullname, 0, 1); ?>
+                            <?php echo e(substr($data['user']->fullname, 0, 1)); ?>
                         </div>
                     <?php endif; ?>
 
                     <div class="dropdown-menu">
                         <div class="user-info">
-                            <strong><?php echo $data['user']->fullname; ?></strong>
+                            <strong><?php echo e($data['user']->fullname); ?></strong>
                             <small>Student</small>
                         </div>
                         <hr>

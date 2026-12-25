@@ -31,14 +31,15 @@ class Message {
     public function getInbox($userId) {
         // This query fetches messages where the user is EITHER the sender OR receiver.
         // It joins the users table to get the "Other Person's" details.
+        // LEFT JOIN products: keep the chat even after the product is deleted.
         $query = "SELECT m.*, 
-                         p.title as product_title,
+                         COALESCE(p.title, 'Deleted item') as product_title,
                          -- If I am sender, get receiver's name. If I am receiver, get sender's name.
                          u.fullname as other_name,
                          u.profile_image as other_image,
                          u.id as other_id
                   FROM " . $this->table . " m
-                  INNER JOIN products p ON m.product_id = p.id
+                  LEFT JOIN products p ON m.product_id = p.id
                   INNER JOIN users u ON (CASE WHEN m.sender_id = :uid THEN m.receiver_id ELSE m.sender_id END) = u.id
                   WHERE m.receiver_id = :uid OR m.sender_id = :uid
                   ORDER BY m.created_at ASC"; // Oldest first (like a real chat)

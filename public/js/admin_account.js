@@ -17,23 +17,23 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (!validTypes.includes(fileType)) {
                     // --- INVALID FILE ---
                     
-                    // 1. Show Error Message
+                    // Show Error Message
                     photoError.style.display = 'block';
                     
-                    // 2. Clear the input (so the bad file isn't uploaded)
+                    // Clear the input (so the bad file isn't uploaded)
                     this.value = ''; 
                     
-                    // 3. Disable the Save Button
+                    // Disable the Save Button
                     saveBtn.disabled = true;
                     saveBtn.style.opacity = '0.5';
                     saveBtn.style.cursor = 'not-allowed';
                 } else {
                     // --- VALID FILE ---
                     
-                    // 1. Hide Error
+                    // Hide Error
                     photoError.style.display = 'none';
                     
-                    // 2. Enable Save Button
+                    // Enable Save Button
                     saveBtn.disabled = false;
                     saveBtn.style.opacity = '1';
                     saveBtn.style.cursor = 'pointer';

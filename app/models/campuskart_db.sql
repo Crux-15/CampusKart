@@ -150,7 +150,9 @@ CREATE TABLE `users` (
   `secondary_email` varchar(255) DEFAULT NULL,
   `profile_image` varchar(255) DEFAULT NULL,
   `status` enum('pending','approved') DEFAULT 'pending',
-  `security_answer` varchar(255) NOT NULL DEFAULT 'admin'
+  `security_answer` varchar(255) NOT NULL DEFAULT 'admin',
+  `reset_attempts` tinyint(3) UNSIGNED NOT NULL DEFAULT 0,
+  `reset_locked_until` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --

@@ -8,9 +8,7 @@ class Product {
         $this->conn = $database->getConnection();
     }
 
-    // ==========================
     // STUDENT FEATURES
-    // ==========================
 
     // 1. ADD PRODUCT
     public function addProduct($data) {
@@ -78,10 +76,11 @@ class Product {
     }
 
     // 5. UPDATE PRODUCT
+    // An edited listing goes back to 'pending' so an admin reviews the changes
     public function updateProduct($data) {
         $query = "UPDATE " . $this->table . " 
                   SET title = :title, price = :price, category = :category, 
-                      condition_type = :condition, description = :desc";
+                      condition_type = :condition, description = :desc, status = 'pending'";
         
         if (!empty($data['image'])) {
             $query .= ", image = :img";
@@ -114,7 +113,7 @@ class Product {
 
     // 7. SEARCH FILTER
     public function getFilteredProducts($filters) {
-        $sql = "SELECT products.*, products.id as productId 
+        $sql = "SELECT products.*, products.id as productId, users.fullname 
                 FROM " . $this->table . " 
                 INNER JOIN users ON products.user_id = users.id 
                 WHERE products.status = 'approved'";
@@ -158,7 +157,6 @@ class Product {
         return $stmt->fetchAll(PDO::FETCH_OBJ);
     }
 
-    // ==========================
     // INTEREST & NOTIFICATIONS
     // ==========================
 
@@ -209,16 +207,14 @@ class Product {
     }
 
     public function getSearchSuggestions($keyword) {
-        $query = "SELECT id, title FROM " . $this->table . " WHERE title LIKE :key LIMIT 5";
+        $query = "SELECT id, title FROM " . $this->table . " WHERE status = 'approved' AND title LIKE :key LIMIT 5";
         $stmt = $this->conn->prepare($query);
         $stmt->bindValue(':key', "%$keyword%");
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_OBJ);
     }
 
-    // ==========================
     // ADMIN FEATURES
-    // ==========================
 
     public function getPendingProducts() {
         $query = "SELECT products.*, users.fullname, users.student_id 
@@ -255,8 +251,13 @@ class Product {
         return $stmt->execute();
     }
 
+    // Admin search: includes pending products
     public function searchProducts($term) {
-        $query = "SELECT * FROM " . $this->table . " WHERE title LIKE :term OR category LIKE :term";
+        $query = "SELECT products.*, users.fullname, users.student_id 
+                  FROM " . $this->table . " 
+                  INNER JOIN users ON products.user_id = users.id 
+                  WHERE products.title LIKE :term OR products.category LIKE :term 
+                  ORDER BY products.created_at DESC";
         $stmt = $this->conn->prepare($query);
         $stmt->bindValue(':term', "%$term%");
         $stmt->execute();

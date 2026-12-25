@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
     suggestionBox.className = 'suggestions-box';
     if (searchBarContainer) searchBarContainer.appendChild(suggestionBox);
 
-    // --- 1. LIVE SUGGESTIONS ---
+    // LIVE SUGGESTIONS
     if (searchInput) {
         searchInput.addEventListener('input', function () {
             const keyword = this.value.trim();
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 suggestionBox.appendChild(div);
                             });
                         } else {
-                            suggestionBox.innerHTML = '<div class="no-match">No matching yet</div>';
+                            suggestionBox.innerHTML = '<div class="no-match">No matching results</div>';
                         }
                         suggestionBox.style.display = 'block';
                     });
@@ -52,19 +52,19 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // --- 2. MASTER SEARCH & FILTER FUNCTION ---
+    // MASTER SEARCH & FILTER FUNCTION
     function performSearch() {
-        // 1. Get Search Keyword
+        // Get Search Keyword
         const keyword = searchInput ? searchInput.value.trim() : '';
 
-        // 2. Get Filter Values
+        // Get Filter Values
         const formData = new FormData(filterForm);
         const params = new URLSearchParams(formData);
 
         // Add search keyword to params
         if (keyword) params.append('search', keyword);
 
-        // 3. Fetch Results
+        // Fetch Results
         fetch(window.location.origin + '/CampusKart/products/search?' + params.toString())
             .then(response => response.text())
             .then(html => {
@@ -74,9 +74,9 @@ document.addEventListener('DOMContentLoaded', function () {
             .catch(err => console.error('Search failed', err));
     }
 
-    // --- 3. EVENT LISTENERS ---
+    //EVENT LISTENERS   
 
-    // A. Main Search Bar Submit
+    // Main Search Bar Submit
     if (searchForm) {
         searchForm.addEventListener('submit', function (e) {
             e.preventDefault();
@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // B. Filter Sidebar Submit
+    // Filter Sidebar Submit
     if (filterForm) {
         filterForm.addEventListener('submit', function (e) {
             e.preventDefault();

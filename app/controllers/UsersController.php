@@ -11,17 +11,16 @@ class UsersController
         $this->userModel = new User();
 
         // Load the Message Model
-        // (Ensure app/models/Message.php exists, or this will error)
         if(file_exists(APPROOT . '/models/Message.php')){
             require_once APPROOT . '/models/Message.php';
             $this->messageModel = new Message();
         }
     }
 
-    // 1. The Default Method (Loads Login Page)
+    // The Default Method (Loads Login Page)
     public function index()
     {
-        // FIX: If already logged in, send them to their dashboard
+        // If already logged in, send them to their dashboard
         if (isset($_SESSION['user_id'])) {
             // Check role to decide where to send them
             if(isset($_SESSION['user_role']) && $_SESSION['user_role'] == 'admin') {
@@ -69,31 +68,29 @@ class UsersController
                 $data['password_err'] = 'Please enter password';
             }
 
-            // If no errors, try to login
+            // If no errors, then try login
             if (empty($data['username_err']) && empty($data['password_err'])) {
 
                 // Call the Model
                 $loggedInUser = $this->userModel->login($data['username'], $data['password']);
 
                 if ($loggedInUser) {
-                    // --- THE GATEKEEPER START ---
                     
-                    // 1. CHECK STATUS: Is the user pending?
+                    // CHECK STATUS: Is the user pending?
                     if($loggedInUser->status == 'pending') {
                         $data['password_err'] = 'Your account is pending Admin approval. Please wait.';
                         require_once '../app/views/users/login.php';
                     } 
-                    // 2. CHECK STATUS: Is the user Banned or Rejected?
+                    // CHECK STATUS: Is the user Banned or Rejected?
                     elseif($loggedInUser->status == 'rejected' || $loggedInUser->status == 'banned') {
                         $data['password_err'] = 'This account has been deactivated by the Admin.';
                         require_once '../app/views/users/login.php';
                     }
-                    // 3. SUCCESS: User is approved
+                    // SUCCESS: User is approved
                     else {
                         // Create Session and Redirect
                         $this->createUserSession($loggedInUser);
                     }
-                    // --- THE GATEKEEPER END ---
 
                 } else {
                     $data['password_err'] = 'Password or Username is incorrect';
@@ -109,7 +106,6 @@ class UsersController
 
     // SHOW FORGOT PASSWORD PAGE
     // STEP 1: IDENTIFY USER
-    // STEP 1: IDENTIFY USER (Fixed Variable Name)
     public function forgot_password() {
         if($_SERVER['REQUEST_METHOD'] == 'POST') {
             
@@ -127,11 +123,11 @@ class UsersController
 
             if($user) {
                 // SUCCESS: User found! Move to Step 2
-                // FIX: Variable name changed from $viewData to $data
-                $data = [
-                    'user_id' => $user->id,
-                    'error_msg' => ''
-                ];
+                // Remember the user here on the server, so Step 1 can't be skipped
+                $_SESSION['reset_pending_id'] = $user->id;
+                unset($_SESSION['reset_user_id']);
+
+                $data = ['error_msg' => ''];
                 require_once '../app/views/users/security_question.php';
             } else {
                 // FAILED: No match
@@ -146,26 +142,31 @@ class UsersController
         }
     }
 
-    // STEP 2: VERIFY SECURITY QUESTION (Fixed Variable Name)
+    // STEP 2: VERIFY SECURITY QUESTION
     public function verify_security() {
-        if($_SERVER['REQUEST_METHOD'] == 'POST') {
+        // SECURITY CHECK: Ensure user passed Step 1
+        if($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_SESSION['reset_pending_id'])) {
             
             $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
-            $userId = $_POST['user_id'];
+            $userId = $_SESSION['reset_pending_id'];
             $answer = trim($_POST['security_answer']);
 
-            if($this->userModel->checkSecurityAnswer($userId, $answer)) {
+            // Too many wrong answers lock the reset for a while
+            $allowed = $this->userModel->useResetAttempt($userId);
+
+            if($allowed && $this->userModel->checkSecurityAnswer($userId, $answer)) {
                 // SUCCESS: Answer is correct!
+                $this->userModel->clearResetAttempts($userId);
+                unset($_SESSION['reset_pending_id']);
                 $_SESSION['reset_user_id'] = $userId;
                 
                 // Redirect to Step 3
                 header('location: ' . URLROOT . '/users/new_password');
             } else {
-                // FAILED: Wrong Answer
-                // FIX: Variable name changed from $viewData to $data
                 $data = [
-                    'user_id' => $userId,
-                    'error_msg' => 'Incorrect answer. Please try again.'
+                    'error_msg' => $this->userModel->isResetLocked($userId)
+                        ? 'Too many wrong answers. Please try again in ' . User::RESET_LOCK_MINUTES . ' minutes.'
+                        : 'Incorrect answer. Please try again.'
                 ];
                 require_once '../app/views/users/security_question.php';
             }
@@ -184,8 +185,7 @@ class UsersController
 
         if($_SERVER['REQUEST_METHOD'] == 'POST') {
             
-            $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
-            
+            // Passwords are not filtered: the filter changes quotes and other characters
             $data = [
                 'password' => trim($_POST['password']),
                 'confirm_password' => trim($_POST['confirm_password']),
@@ -274,9 +274,14 @@ class UsersController
         header('location: ' . URLROOT . '/users/login');
     }
 
-    // REGISTER FUNCTION (FIXED)
+    // REGISTER FUNCTION
     public function register() {
         if($_SERVER['REQUEST_METHOD'] == 'POST') {
+            // Read passwords before the filter: it changes quotes and other characters,
+            // and then the saved password would not match the one typed at login
+            $password = trim($_POST['password']);
+            $confirmPassword = trim($_POST['confirm_password']);
+
             $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
 
             // Get form data
@@ -289,8 +294,8 @@ class UsersController
                 'batch' => trim($_POST['batch']),
                 'gender' => trim($_POST['gender']),
                 'security_answer' => trim($_POST['security_answer']), 
-                'password' => trim($_POST['password']),
-                'confirm_password' => trim($_POST['confirm_password']),
+                'password' => $password,
+                'confirm_password' => $confirmPassword,
                 
                 // Errors
                 'name_err' => '', 'email_err' => '', 'student_id_err' => '',
@@ -310,6 +315,8 @@ class UsersController
             // Validate Student ID
             if(empty($data['student_id'])) {
                 $data['student_id_err'] = 'Please enter Student ID';
+            } elseif($this->userModel->findUserByStudentId($data['student_id'])) {
+                $data['student_id_err'] = 'Student ID is already taken';
             }
 
             // Validate Security Answer
@@ -336,9 +343,7 @@ class UsersController
             // CHECK ALL ERRORS (Added security_err check)
             if(empty($data['email_err']) && empty($data['student_id_err']) && empty($data['password_err']) && empty($data['confirm_password_err']) && empty($data['security_err'])) {
                 
-                // ----------------------------------------
-                // CRITICAL FIX: Hash Password Before Saving
-                // ----------------------------------------
+                //Hash Password Before Saving
                 $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
 
                 if($this->userModel->register($data)) {
@@ -384,13 +389,14 @@ class UsersController
     public function account() {
         if(!isset($_SESSION['user_id'])) {
             header('location: ' . URLROOT . '/users/login');
+            exit;
         }
 
         $user = $this->userModel->getUserById($_SESSION['user_id']);
 
         if($_SERVER['REQUEST_METHOD'] == 'POST') {
             
-            // 1. Handle Image Upload
+            // Handle Image Upload
             $imageName = ''; 
             
             if(isset($_FILES['profile_photo']) && $_FILES['profile_photo']['error'] === 0) {
@@ -421,7 +427,7 @@ class UsersController
                 }
             }
 
-            // 2. Prepare Data
+            // Prepare Data
             // Note: Make sure your form sends 'batch' if you want to update it
             $data = [
                 'id' => $_SESSION['user_id'],
@@ -432,7 +438,7 @@ class UsersController
                 'profile_image' => $imageName
             ];
 
-            // 3. Update DB
+            // Update DB
             if($this->userModel->updateProfile($data)) {
                 echo "<script>alert('Profile Updated Successfully!'); window.location.href='" . URLROOT . "/users/account';</script>";
             } else {
@@ -451,6 +457,7 @@ class UsersController
     public function messages() {
         if(!isset($_SESSION['user_id'])) {
             header('location: ' . URLROOT . '/users/login');
+            exit;
         }
 
         // Ensure Message Model is loaded

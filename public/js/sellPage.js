@@ -7,13 +7,13 @@ if(fileInput) {
     fileInput.addEventListener('change', function() {
         const file = this.files[0];
         
-        // 1. If a file is selected
+        // If a file is selected
         if (file) {
             // Get file extension
             const fileType = file.type;
             const validTypes = ['image/jpeg', 'image/png', 'image/jpg'];
 
-            // 2. Validate Type
+            // Validate Type
             if (!validTypes.includes(fileType)) {
                 // INVALID: Show Red Error
                 errorMsg.style.display = 'block';
@@ -26,7 +26,7 @@ if(fileInput) {
                 // VALID: Hide Error
                 errorMsg.style.display = 'none';
 
-                // 3. Show Real-time Preview
+                // Show Real-time Preview
                 const reader = new FileReader();
                 
                 reader.onload = function(e) {

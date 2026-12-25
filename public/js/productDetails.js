@@ -1,6 +1,6 @@
 // Get elements
 const modal = document.getElementById("messageModal");
-const btn = document.querySelector(".btn-message"); // The "Send Message" button
+const btn = document.querySelector("button.btn-message"); // The "Send Message" button (not the owner's Edit link)
 const span = document.querySelector(".close-modal"); // The "X" button
 
 // Only run this logic if the "Send Message" button exists on the page

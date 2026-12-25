@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CampusKart - Sign In</title>
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/loginStyles.css">
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 
 <body>
@@ -27,18 +28,12 @@
                 </div>
             <?php endif; ?>
 
-            <label for="username">Username or Email</label>
-            <input type="text" id="username" name="username" placeholder="Enter your ID"
-                value="<?php echo (!empty($data['username'])) ? $data['username'] : ''; ?>" required>
+            <label for="username">UserID or Email</label>
+            <input type="text" id="username" name="username" placeholder="Enter your ID or Email"
+                value="<?php echo e((!empty($data['username'])) ? $data['username'] : ''); ?>" required>
 
             <label for="password">Password</label>
             <input type="password" id="password" name="password" placeholder="Enter your password" required>
-
-            <div class="options">
-                <label class="remember-me">
-                    <input type="checkbox" name="remember-me"> Remember Me
-                </label>
-            </div>
 
             <button class="login-btn" type="submit">Login</button>
 

@@ -10,6 +10,7 @@
 
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/homepageStyles.css">
     <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/adminStyles.css">
+    <link rel="stylesheet" href="<?php echo URLROOT; ?>/css/theme.css">
 </head>
 
 <body>
@@ -27,7 +28,7 @@
                 <div class="profile-dropdown">
                     <div class="profile-btn">
                         <i class="fas fa-user-circle"></i>
-                        <span><?php echo $_SESSION['user_name']; ?></span>
+                        <span><?php echo e($_SESSION['user_name']); ?></span>
                         <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 5px;"></i>
                     </div>
 
@@ -59,12 +60,12 @@
         <div class="admin-grid">
 
             <a href="<?php echo URLROOT; ?>/admin/users" class="admin-card">
-                <div class="card-icon">&#128101;</div>
+                <div class="card-icon"><i class="fas fa-users"></i></div>
                 <div class="card-title">User List</div>
             </a>
 
             <a href="<?php echo URLROOT; ?>/admin/pending_users" class="admin-card">
-                <div class="card-icon">&#128100;?</div>
+                <div class="card-icon"><i class="fas fa-user-clock"></i></div>
                 <div class="card-title">User Requests</div>
                 <?php if (isset($data['pending_users_count']) && $data['pending_users_count'] > 0): ?>
                     <div class="card-count"><?php echo $data['pending_users_count']; ?> Pending</div>
@@ -72,7 +73,7 @@
             </a>
 
             <a href="<?php echo URLROOT; ?>/admin/pending_products" class="admin-card">
-                <div class="card-icon">&#128722;</div>
+                <div class="card-icon"><i class="fas fa-clipboard-check"></i></div>
                 <div class="card-title">Product Requests</div>
                 <?php if (isset($data['pending_products_count']) && $data['pending_products_count'] > 0): ?>
                     <div class="card-count"><?php echo $data['pending_products_count']; ?> Pending</div>
@@ -80,12 +81,12 @@
             </a>
 
             <a href="<?php echo URLROOT; ?>/admin/create_admin" class="admin-card">
-                <div class="card-icon">&#128110;</div>
+                <div class="card-icon"><i class="fas fa-user-shield"></i></div>
                 <div class="card-title">Create Admin</div>
             </a>
 
             <a href="<?php echo URLROOT; ?>/admin/products" class="admin-card">
-                <div class="card-icon">&#128230;</div>
+                <div class="card-icon"><i class="fas fa-box"></i></div>
                 <div class="card-title">Product List</div>
             </a>
 

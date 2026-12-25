@@ -3,12 +3,20 @@ class User {
     private $conn;
     private $table = 'users';
 
+    // Columns the admin user list needs. Never add password or security_answer here,
+    // because the list is also sent to the browser as JSON.
+    private $listColumns = 'id, fullname, email, student_id, mobile, department, batch, gender, role, status, created_at';
+
+    // Password reset: wrong answers allowed before the lock, and how long it lasts
+    const RESET_MAX_ATTEMPTS = 5;
+    const RESET_LOCK_MINUTES = 15;
+
     public function __construct() {
         $database = new Database();
         $this->conn = $database->getConnection();
     }
 
-    // 1. LOGIN USER (Updated for Stability)
+    // LOGIN USER (Updated for Stability)
     public function login($emailOrId, $password) {
         // We use two different placeholders (:email and :sid) to prevent database errors
         $query = "SELECT * FROM users WHERE email = :email OR student_id = :sid";
@@ -38,21 +46,27 @@ class User {
         }
     }
 
-    // 2. FIND USER BY EMAIL (For Registration Check)
-    public function findUserByEmail($email) {
-        $query = "SELECT * FROM " . $this->table . " WHERE email = :email";
-        $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':email', $email);
-        $stmt->execute();
-
-        if($stmt->rowCount() > 0) {
-            return true;
-        } else {
-            return false;
-        }
+    // FIND USER BY EMAIL (For Registration Check)
+    // $exceptId: ignore this user, so editing someone doesn't clash with their own email
+    public function findUserByEmail($email, $exceptId = 0) {
+        return $this->valueExists('email', $email, $exceptId);
     }
 
-    // 3. REGISTER NEW USER (Correct Column Order)
+    // FIND USER BY STUDENT ID (For Registration Check)
+    public function findUserByStudentId($studentId, $exceptId = 0) {
+        return $this->valueExists('student_id', $studentId, $exceptId);
+    }
+
+    private function valueExists($column, $value, $exceptId) {
+        $query = "SELECT id FROM " . $this->table . " WHERE " . $column . " = :value AND id != :id";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindValue(':value', $value);
+        $stmt->bindValue(':id', $exceptId);
+        $stmt->execute();
+        return $stmt->rowCount() > 0;
+    }
+
+    // REGISTER NEW USER (Correct Column Order)
     public function register($data) {
         $query = "INSERT INTO " . $this->table . " 
                  (fullname, email, student_id, mobile, department, batch, gender, password, security_answer, role, status) 
@@ -116,9 +130,10 @@ class User {
             return false;
         }
     }
-// --- ADMIN FEATURES ---
 
-    // 1. Get All Pending Users
+    // --- ADMIN FEATURES ---
+
+    // Get All Pending Users
     public function getPendingUsers() {
         $query = "SELECT * FROM " . $this->table . " WHERE role = 'student' AND status = 'pending' ORDER BY created_at ASC";
         $stmt = $this->conn->prepare($query);
@@ -126,15 +141,15 @@ class User {
         return $stmt->fetchAll(PDO::FETCH_OBJ);
     }
 
-    // 2. Get ALL Users
+    // Get ALL Users
     public function getAllUsers() {
-        $query = "SELECT * FROM " . $this->table . " ORDER BY created_at DESC";
+        $query = "SELECT " . $this->listColumns . " FROM " . $this->table . " ORDER BY created_at DESC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_OBJ);
     }
 
-    // 3. Approve a User
+    // Approve a User
     public function approveUser($id) {
         $query = "UPDATE " . $this->table . " SET status = 'approved' WHERE id = :id";
         $stmt = $this->conn->prepare($query);
@@ -142,7 +157,7 @@ class User {
         return $stmt->execute();
     }
 
-    // 4. Delete/Reject a User
+    // Delete/Reject a User
     public function deleteUser($id) {
         $query = "DELETE FROM " . $this->table . " WHERE id = :id";
         $stmt = $this->conn->prepare($query);
@@ -150,9 +165,7 @@ class User {
         return $stmt->execute();
     }
     
-    // 5. Create New Admin
-    // 5. Create New Admin (Updated for Database Constraints)
-    // 5. Create New Admin (Now supports ALL fields)
+    // Create New Admin
     public function registerAdmin($data) {
         $query = "INSERT INTO " . $this->table . " 
                  (fullname, email, password, student_id, mobile, department, batch, gender, role, status, security_answer) 
@@ -177,7 +190,7 @@ class User {
 
     // --- SEARCH FEATURE (AJAX) ---
     public function searchUsers($term) {
-        $query = "SELECT * FROM users WHERE student_id LIKE :term OR fullname LIKE :term";
+        $query = "SELECT " . $this->listColumns . " FROM users WHERE student_id LIKE :term OR fullname LIKE :term";
         $stmt = $this->conn->prepare($query);
         
         $searchTerm = "%" . $term . "%";
@@ -244,6 +257,32 @@ class User {
         } else {
             return false;
         }
+    }
+
+    // Count one attempt at the security question. Returns false while the reset is locked.
+    // Counting before checking the answer means parallel guesses can't get around the limit.
+    public function useResetAttempt($id) {
+        $query = "UPDATE users SET 
+                  reset_locked_until = IF(reset_attempts + 1 >= " . self::RESET_MAX_ATTEMPTS . ", NOW() + INTERVAL " . self::RESET_LOCK_MINUTES . " MINUTE, NULL), 
+                  reset_attempts = IF(reset_attempts + 1 >= " . self::RESET_MAX_ATTEMPTS . ", 0, reset_attempts + 1) 
+                  WHERE id = :id AND (reset_locked_until IS NULL OR reset_locked_until <= NOW())";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+        return $stmt->rowCount() > 0;
+    }
+
+    public function isResetLocked($id) {
+        $stmt = $this->conn->prepare("SELECT id FROM users WHERE id = :id AND reset_locked_until > NOW()");
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+        return $stmt->rowCount() > 0;
+    }
+
+    public function clearResetAttempts($id) {
+        $stmt = $this->conn->prepare("UPDATE users SET reset_attempts = 0, reset_locked_until = NULL WHERE id = :id");
+        $stmt->bindValue(':id', $id);
+        return $stmt->execute();
     }
 
     // RESET PASSWORD (Final Step)
