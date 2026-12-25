@@ -39,6 +39,8 @@ flowchart LR
     D -- Approved --> E["Item goes live"]
     E -- "Seller edits it" --> D
     E --> F["Buyer shows interest<br>or sends a message"]
+    F ~~~ G["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    style G fill:none,stroke:none
 ```
 
 ## A look inside
